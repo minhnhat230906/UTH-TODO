@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "769645902019",
+    "project_id": "uthtodo-5b671",
+    "storage_bucket": "uthtodo-5b671.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:769645902019:android:a470ed150ac92374334a76",
+        "android_client_info": {
+          "package_name": "com.example.uthtodo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAD7hwZ2oXlxK9KAyac9IF9Y-opyoKtr74"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
