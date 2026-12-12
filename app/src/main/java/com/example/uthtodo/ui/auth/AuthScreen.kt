@@ -1,3 +1,4 @@
+
 package com.example.uthtodo.ui.auth
 
 import androidx.compose.foundation.BorderStroke
@@ -26,7 +27,9 @@ private val AuthGray = Color(0xFF888888)
 @Composable
 fun AuthScreen(
     onGoogleSignIn: () -> Unit = {},
-    onGuestContinue: () -> Unit = {}
+    onGuestContinue: () -> Unit = {},
+    onEmailLogin: () -> Unit = {},
+    onRegister: () -> Unit = {}
 ) {
     Column(
         modifier = Modifier
@@ -38,9 +41,7 @@ fun AuthScreen(
         Spacer(modifier = Modifier.weight(1.15f))
 
         // Logo ứng dụng
-        Canvas(
-            modifier = Modifier.size(64.dp)
-        ) {
+        Canvas(modifier = Modifier.size(64.dp)) {
             drawRoundRect(
                 color = AuthBlue,
                 cornerRadius = CornerRadius(16.dp.toPx())
@@ -49,7 +50,6 @@ fun AuthScreen(
             val white = Color.White
             val strokeWidth = 2.5.dp.toPx()
 
-            // Dòng checklist thứ nhất
             drawCircle(
                 color = white,
                 radius = 5.dp.toPx(),
@@ -81,7 +81,6 @@ fun AuthScreen(
                 cap = StrokeCap.Round
             )
 
-            // Dòng checklist thứ hai
             drawCircle(
                 color = white,
                 radius = 5.dp.toPx(),
@@ -100,7 +99,6 @@ fun AuthScreen(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        // Tiêu đề
         Text(
             text = "Chào mừng đến với\nUTH Todo",
             fontSize = 26.sp,
@@ -111,7 +109,6 @@ fun AuthScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Mô tả
         Text(
             text = "Đăng nhập để lưu công việc và đồng bộ\ntrên mọi thiết bị của bạn.",
             fontSize = 14.sp,
@@ -121,17 +118,67 @@ fun AuthScreen(
 
         Spacer(modifier = Modifier.weight(0.85f))
 
-        // Nút Google
+        // Đăng nhập bằng Email
+        Button(
+            onClick = onEmailLogin,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = AuthBlue
+            )
+        ) {
+            Text(
+                text = "Đăng nhập bằng Email",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Đăng ký
+        OutlinedButton(
+            onClick = onRegister,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            shape = RoundedCornerShape(14.dp),
+            border = BorderStroke(1.dp, Color(0xFFE7E7E7)),
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = Color.White,
+                contentColor = AuthText
+            )
+        ) {
+            Text(
+                text = "Tạo tài khoản mới",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Hoặc
+        Text(
+            text = "hoặc",
+            modifier = Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center,
+            fontSize = 12.sp,
+            color = AuthGray
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // Google
         OutlinedButton(
             onClick = onGoogleSignIn,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
             shape = RoundedCornerShape(14.dp),
-            border = BorderStroke(
-                width = 1.dp,
-                color = Color(0xFFE7E7E7)
-            ),
+            border = BorderStroke(1.dp, Color(0xFFE7E7E7)),
             colors = ButtonDefaults.outlinedButtonColors(
                 containerColor = Color.White,
                 contentColor = AuthText
@@ -153,20 +200,9 @@ fun AuthScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Hoặc
-        Text(
-            text = "hoặc",
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center,
-            fontSize = 12.sp,
-            color = AuthGray
-        )
-
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Dùng thử không cần tài khoản
+        // Dùng thử
         TextButton(
             onClick = onGuestContinue,
             modifier = Modifier.fillMaxWidth()
@@ -181,7 +217,6 @@ fun AuthScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Điều khoản cuối màn hình
         Text(
             text = "Khi tiếp tục, bạn đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư của UTH Todo.",
             modifier = Modifier

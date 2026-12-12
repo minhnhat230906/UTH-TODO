@@ -8,10 +8,15 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 
-import com.example.uthtodo.ui.screens.onboarding.OnboardingScreen
+import com.example.uthtodo.data.auth.AuthRepository
+import com.example.uthtodo.data.auth.GoogleAuthClient
 import com.example.uthtodo.ui.auth.AuthScreen
+import com.example.uthtodo.ui.login.LoginScreen
+import com.example.uthtodo.ui.login.RegisterScreen
+import com.example.uthtodo.ui.screens.onboarding.OnboardingScreen
 import com.example.uthtodo.ui.screens.home.HomeScreen
 import com.example.uthtodo.ui.screens.profile.ProfileScreen
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
@@ -25,10 +30,12 @@ class MainActivity : ComponentActivity() {
             }
 
             val context = LocalContext.current
+            val authRepository = remember { AuthRepository() }
+            val scope = rememberCoroutineScope()
 
             when (currentScreen) {
 
-                // UI 1: Onboarding
+                // Onboarding
                 "onboarding" -> {
                     OnboardingScreen(
                         onGetStarted = {
@@ -37,23 +44,76 @@ class MainActivity : ComponentActivity() {
                     )
                 }
 
-                // UI đăng nhập
+                // Màn hình chào mừng
                 "auth" -> {
                     AuthScreen(
                         onGoogleSignIn = {
-                            Toast.makeText(
-                                context,
-                                "Google Sign-In sẽ được tích hợp Firebase sau",
-                                Toast.LENGTH_SHORT
-                            ).show()
+                            scope.launch {
+                                val result = GoogleAuthClient.signIn(context)
+
+                                result.onSuccess { user ->
+                                    Toast.makeText(
+                                        context,
+                                        "Đăng nhập thành công: ${user.email}",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+
+                                    currentScreen = "home"
+                                }
+
+                                result.onFailure { error ->
+                                    Toast.makeText(
+                                        context,
+                                        error.localizedMessage
+                                            ?: "Đăng nhập Google thất bại",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            }
                         },
+
                         onGuestContinue = {
                             currentScreen = "home"
+                        },
+
+                        onEmailLogin = {
+                            currentScreen = "login"
+                        },
+
+                        onRegister = {
+                            currentScreen = "register"
                         }
                     )
                 }
 
-                // UI 2: Trang chủ
+                // Đăng nhập Email
+                "login" -> {
+                    LoginScreen(
+                        onLoginSuccess = {
+                            currentScreen = "home"
+                        },
+                        onNavigateToRegister = {
+                            currentScreen = "register"
+                        },
+                        onBack = {
+                            currentScreen = "auth"
+                        }
+                    )
+                }
+
+                // Đăng ký
+                "register" -> {
+                    RegisterScreen(
+                        onRegisterSuccess = {
+                            currentScreen = "home"
+                        },
+                        onNavigateToLogin = {
+                            currentScreen = "login"
+                        }
+                    )
+                }
+
+                // Trang chủ
                 "home" -> {
                     HomeScreen(
                         onOpenProfile = {
@@ -76,13 +136,14 @@ class MainActivity : ComponentActivity() {
                     )
                 }
 
-                // UI 3: Thông tin cá nhân
+                // Thông tin cá nhân
                 "profile" -> {
                     ProfileScreen(
                         onBack = {
                             currentScreen = "home"
                         },
                         onLogout = {
+                            authRepository.logout()
                             currentScreen = "auth"
 
                             Toast.makeText(
